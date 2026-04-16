@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents Learning Paths — Irene Vélez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:       #111827;
+      --medium:     #2563EB;
+      --light:      #FFFFFF;
+      --lightest:   #F8FAFC;
+      --ink:        #1C1C1C;
+      --mid:        #5A5A5A;
+      --border:     #E5E7EB;
+      --white:      #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Space Grotesk', sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: var(--medium); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      gap: 32px;
+      height: 52px;
+      align-items: center;
+    }
+    nav a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--medium); text-decoration: none; }
+    nav .back { color: var(--medium); }
+
+    .case-hero {
+      background: var(--lightest);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 56px;
+    }
+    .case-hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 32px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--medium); text-decoration: none; }
+    .case-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--medium);
+      margin-bottom: 16px;
+    }
+    .case-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .case-hero .summary {
+      font-size: 1.05rem;
+      color: var(--mid);
+      line-height: 1.65;
+      margin-bottom: 40px;
+      max-width: 580px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .meta-cell {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 4px;
+    }
+    .meta-cell .meta-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 4px;
+    }
+    .meta-cell .meta-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .case-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 32px;
+    }
+    .case-section {
+      margin-bottom: 52px;
+    }
+    .case-section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--medium);
+      border-left: 3px solid var(--medium);
+      padding-left: 12px;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+    .case-section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .case-section p {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .case-section ul {
+      margin: 12px 0 14px 20px;
+    }
+    .case-section ul li {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+    .impact-block {
+      background: var(--lightest);
+      border-left: 4px solid var(--medium);
+      padding: 24px 28px;
+      border-radius: 0 4px 4px 0;
+      margin-top: 8px;
+    }
+    .impact-block p {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .impact-block p:last-child { margin-bottom: 0; }
+    .impact-stat {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--medium);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .path-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .path-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--medium);
+      padding: 20px;
+      border-radius: 4px;
+    }
+    .path-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .path-card .path-audience {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--medium);
+      margin-bottom: 10px;
+    }
+    .path-card ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .path-card ul li {
+      font-size: 0.85rem;
+      color: var(--mid);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #9CA3AF;
+      padding: 48px 0;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer .footer-name { font-weight: 600; color: var(--white); font-size: 1rem; }
+    footer .footer-sub { font-family: 'Space Mono', monospace; font-size: 11px; margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #9CA3AF;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .meta-grid { grid-template-columns: 1fr; }
+      .path-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="back" href="index.html">← Back</a>
+    <a href="index.html#learning-design">Learning Design</a>
+    <a href="index.html#ai-production">AI Production</a>
+    <a href="index.html#about">About</a>
+    <a href="mailto:ireneveleza@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<div class="case-hero">
+  <div class="case-hero-inner">
+    <a class="back-link" href="index.html">← Back to work</a>
+    <p class="case-tag">Make Academy · Instructional Design · 2025</p>
+    <h1>AI Agents Learning Paths</h1>
+    <p class="summary">Two full learning paths designed from scratch to take Make users from zero AI knowledge to building production-ready agents — for two completely different audiences.</p>
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <p class="meta-label">Role</p>
+        <p class="meta-value">Co-Designer, End to End</p>
+      </div>
+      <div class="meta-cell">
+        <p class="meta-label">Type</p>
+        <p class="meta-value">Learning Path Design</p>
+      </div>
+      <div class="meta-cell">
+        <p class="meta-label">Year</p>
+        <p class="meta-value">2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="case-body">
+
+  <div class="case-section">
+    <p class="case-section-label">Context</p>
+    <h2>AI Agents were new territory — for Make and for its users</h2>
+    <p>As AI became impossible to ignore, Make recognised early that it needed to position itself as a serious player in the AI space, not just an automation tool. When Make launched its AI Agents feature, there was no existing training for it — neither for beginners nor for advanced users.</p>
+    <p>The challenge went beyond teaching a feature. AI Agents were conceptually unfamiliar for most users: hard to grasp, easy to misuse, and with no precedent inside Make's existing training library. The audience ranged from people with zero AI knowledge to experienced builders who just needed to learn how to use agents inside Make specifically.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Problem</p>
+    <h2>Two layers of barriers to adoption</h2>
+    <p>To identify the real barriers, I ran workshops with product and growth teams and worked directly with SMEs. Those sessions surfaced two distinct layers of challenges.</p>
+    <p>The first was broader: users were unfamiliar with AI in general — what it was, how it worked, and how it could add value to their existing Make workflows. Before they could think about agents, they needed to understand AI itself.</p>
+    <p>The second was specific to agents: users didn't know what AI Agents were, didn't understand how they worked, couldn't tell when it made sense to use them versus standard automation, and couldn't make the agent actually do what they wanted. Getting an agent to behave reliably requires a kind of thinking most users hadn't developed yet.</p>
+    <p>A single learning path would have been too basic for advanced builders and too overwhelming for beginners. The solution had to split.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Solution</p>
+    <h2>Two paths. Two audiences. One consistent instructional logic.</h2>
+    <p>The answer was two separate, complete learning paths — each designed for a distinct learner profile, each following the same underlying instructional framework.</p>
+    <div class="path-grid">
+      <div class="path-card">
+        <p class="path-audience">Foundation · Beginner</p>
+        <h4>Automation to AI Agents: Foundation</h4>
+        <ul>
+          <li>AI Fundamentals</li>
+          <li>Mastering LLMs</li>
+          <li>Using AI in Make</li>
+          <li>AI, AI agents and automation</li>
+          <li>AI Agents in Make</li>
+        </ul>
+      </div>
+      <div class="path-card">
+        <p class="path-audience">Advanced Builder · Experienced Make Users</p>
+        <h4>Automation to AI Agents: Advanced Builder</h4>
+        <ul>
+          <li>MCP</li>
+          <li>Information management and security</li>
+          <li>Context engineering</li>
+          <li>Tools and AI agent settings</li>
+          <li>Design and build a production-ready AI agent</li>
+        </ul>
+      </div>
+    </div>
+    <p>Each course runs 30–50 minutes, giving approximately 3–4 hours of learning per path. Both follow a consistent instructional logic: what something is, how it works, why you need it, how to use it in Make. This structure directly addressed the core pain point — users needed conceptual grounding before they could make good decisions about when and how to use agents.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">My Role</p>
+    <h2>End to end, from workshops to delivery</h2>
+    <p>I co-owned the full process: from the initial workshops with product and growth teams through learning path design, content structure, storyboarding, and supporting final delivery. No brief was handed to me — I identified the problem, defined the solution, and built it in collaboration with my team and SMEs.</p>
+    <p>Specifically, I proposed splitting into two paths based on the audience analysis from the workshops. I defined the instructional framework that runs through every course in both paths. I worked directly with SMEs to translate deep technical knowledge into content that was accurate without being overwhelming.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">My Approach</p>
+    <h2>Audience first, then structure</h2>
+    <p>The workshops were the foundation. Rather than starting from the product feature and working outward, I started from the learner — what they knew, what they didn't, and what they needed to be able to do by the end. That's what determined everything else: the split into two paths, the sequence of topics, the tone of each course, and the depth of explanation.</p>
+    <p>The consistent instructional logic — what it is, how it works, why you need it, how to use it in Make — wasn't an arbitrary structure. It was a deliberate response to the core problem: users needed to understand the concept before they could use the tool. Every course in both paths follows this logic, which means learners always know what they're getting and why.</p>
+    <p>For the advanced path, the challenge was different: these users didn't need hand-holding, they needed precision. The approach shifted from explanation-first to systems-thinking — how to design agents that behave reliably in production, not just in demos.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Impact</p>
+    <h2>90%+ satisfaction. Real adoption. Real positioning.</h2>
+    <div class="impact-block">
+      <span class="impact-stat">90%+</span>
+      <p>Learner satisfaction rate across both paths — unusually high for technical content covering a complex and fast-moving topic.</p>
+      <p>Learners who completed the Foundation path had the conceptual grounding to start experimenting with AI features in their workflows. Those who completed the Advanced Builder path had a practical, step-by-step framework for building production-ready agents.</p>
+      <p>The learning paths contributed to increased adoption of AI Agents among Make users, and reinforced Make's positioning as a serious player in the AI space — not just an automation tool.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-name">Irene Vélez Arosemena</p>
+      <p class="footer-sub">ireneveleza@gmail.com · Madrid, Spain</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/iveleza" target="_blank">LinkedIn</a>
+      <a href="mailto:ireneveleza@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

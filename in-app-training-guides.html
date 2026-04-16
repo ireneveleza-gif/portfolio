@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In-App Training Guides — Irene Vélez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:       #111827;
+      --medium:     #2563EB;
+      --light:      #FFFFFF;
+      --lightest:   #F8FAFC;
+      --ink:        #1C1C1C;
+      --mid:        #5A5A5A;
+      --border:     #E5E7EB;
+      --white:      #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Space Grotesk', sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: var(--medium); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 0 32px; display: flex; gap: 32px; height: 52px; align-items: center; }
+    nav a { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--mid); transition: color 0.2s; }
+    nav a:hover { color: var(--medium); text-decoration: none; }
+    nav .back { color: var(--medium); }
+    .case-hero { background: var(--lightest); border-bottom: 1px solid var(--border); padding: 64px 0 56px; }
+    .case-hero-inner { max-width: 720px; margin: 0 auto; padding: 0 32px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--mid); margin-bottom: 32px; transition: color 0.2s; }
+    .back-link:hover { color: var(--medium); text-decoration: none; }
+    .case-tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--medium); margin-bottom: 16px; }
+    .case-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 16px; }
+    .case-hero .summary { font-size: 1.05rem; color: var(--mid); line-height: 1.65; margin-bottom: 40px; max-width: 580px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .meta-cell { background: var(--white); border: 1px solid var(--border); padding: 14px 16px; border-radius: 4px; }
+    .meta-cell .meta-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid); margin-bottom: 4px; }
+    .meta-cell .meta-value { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .case-body { max-width: 720px; margin: 0 auto; padding: 64px 32px; }
+    .case-section { margin-bottom: 52px; }
+    .case-section-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--medium); border-left: 3px solid var(--medium); padding-left: 12px; margin-bottom: 16px; line-height: 1; }
+    .case-section h2 { font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; line-height: 1.25; }
+    .case-section p { font-size: 1rem; color: var(--mid); line-height: 1.75; margin-bottom: 14px; }
+    .principles-list { margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+    .principle-item { background: var(--dark); color: var(--white); padding: 12px 18px; border-radius: 4px; font-size: 0.9rem; font-weight: 500; }
+    .impact-block { background: var(--lightest); border-left: 4px solid var(--medium); padding: 24px 28px; border-radius: 0 4px 4px 0; margin-top: 8px; }
+    .impact-block p { font-size: 1rem; color: var(--ink); line-height: 1.7; margin-bottom: 10px; }
+    .impact-block p:last-child { margin-bottom: 0; }
+    footer { background: var(--dark); color: #9CA3AF; padding: 48px 0; }
+    .footer-inner { max-width: 900px; margin: 0 auto; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    footer .footer-name { font-weight: 600; color: var(--white); font-size: 1rem; }
+    footer .footer-sub { font-family: 'Space Mono', monospace; font-size: 11px; margin-top: 4px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: 'Space Mono', monospace; font-size: 11px; color: #9CA3AF; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); text-decoration: none; }
+    @media (max-width: 600px) { .meta-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="back" href="index.html">← Back</a>
+    <a href="index.html#learning-design">Learning Design</a>
+    <a href="index.html#ai-production">AI Production</a>
+    <a href="index.html#about">About</a>
+    <a href="mailto:ireneveleza@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<div class="case-hero">
+  <div class="case-hero-inner">
+    <a class="back-link" href="index.html">← Back to work</a>
+    <p class="case-tag">Make · In-App Experience · 2025</p>
+    <h1>In-App Training Guides</h1>
+    <p class="summary">Purpose-built step-by-step guides embedded directly inside the Make platform — so users could build their first AI agent without ever leaving the product.</p>
+    <div class="meta-grid">
+      <div class="meta-cell">
+        <p class="meta-label">Role</p>
+        <p class="meta-value">End to End, Concept to Storyboard</p>
+      </div>
+      <div class="meta-cell">
+        <p class="meta-label">Type</p>
+        <p class="meta-value">In-App Learning Design</p>
+      </div>
+      <div class="meta-cell">
+        <p class="meta-label">Year</p>
+        <p class="meta-value">2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="case-body">
+
+  <div class="case-section">
+    <p class="case-section-label">Context</p>
+    <h2>Users needed help exactly where they were</h2>
+    <p>Make's platform already had a Resource page inside the product with content to help users get started. As Make launched its AI features, the need for practical, in-context guidance became more pressing. Users arriving in the platform to build their first AI agent needed help exactly where they were — not in a separate tab, not in the Academy, but right inside the interface.</p>
+    <p>The Academy handled theory and demonstration well. What was missing was the practice layer: a guided, step-by-step path that let users build something real without switching context.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Problem</p>
+    <h2>Existing content wasn't built for this user</h2>
+    <p>The friction was concrete: a user finishes an Academy course, understands the concept, then opens Make to apply it — and suddenly the platform looks different from the video, the terminology shifts, and there's no guidance for what to do next. The gap between learning and doing was breaking the journey.</p>
+    <p>Two distinct entry points also had to be considered: users arriving from the Academy courses via a direct link, and users discovering the guides independently inside the platform. Both needed to be served without making the guide feel like it was designed for only one of them.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Solution</p>
+    <h2>Two guides, one per learning path, embedded in the product</h2>
+    <p>Two in-app guides — one aligned to the Foundation path, one to the Advanced Builder path — each containing multiple subchapters covering the practical steps of building an AI agent inside Make. The approach throughout was outcome-first: every instruction tied to a concrete goal the user was trying to achieve.</p>
+    <p>For users arriving from the Academy, the guides were a natural continuation. For users discovering the guides independently, a link back to the Academy was included for anyone wanting more theoretical grounding first. The guides worked either way.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">My Role</p>
+    <h2>End to end, from concept to storyboard</h2>
+    <p>I proposed the concept, aligned with the growth team on the approach, gathered technical constraints from the authoring tool, decided the content structure and format, determined what multimedia to include, and storyboarded the final product. No brief was handed to me — I owned the project from the original idea through final storyboard delivery.</p>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">My Approach</p>
+    <h2>Persona first, principles always</h2>
+    <p>The target user for the guides was a business owner with no prior Make experience, motivated by a specific problem to solve, and willing to engage only if they saw progress fast. That persona shaped every decision: the format, the length, the tone, the structure of every single guide.</p>
+    <p>Rather than explaining how features work, the guides focused on what the user needed to accomplish. Make-specific terminology was always explained with a utility-focused sentence — not how the feature works internally, but what it does for the user. Every instruction followed a strict set of principles:</p>
+    <div class="principles-list">
+      <div class="principle-item">Action-first language starting with verbs</div>
+      <div class="principle-item">One clear step at a time</div>
+      <div class="principle-item">No preambles</div>
+      <div class="principle-item">Maximum 2–3 sentences per instruction</div>
+      <div class="principle-item">Explanations only when they answer "so that what?"</div>
+      <div class="principle-item">Make-specific terms always explained by what they do for the user</div>
+    </div>
+  </div>
+
+  <div class="case-section">
+    <p class="case-section-label">Impact</p>
+    <h2>Practice available directly inside Make</h2>
+    <div class="impact-block">
+      <p>The guides made the practical part of the AI learning paths available directly inside Make, removing the friction of switching between the platform and the Academy to practice.</p>
+      <p>Users could follow the full learning journey — Academy for theory, guides for practice — or go straight to the guides inside Make and build an AI agent from scratch without any prior Academy training.</p>
+      <p>The result was a complete, uninterrupted learning path from concept to working agent, built entirely within the Make ecosystem.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-name">Irene Vélez Arosemena</p>
+      <p class="footer-sub">ireneveleza@gmail.com · Madrid, Spain</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/iveleza" target="_blank">LinkedIn</a>
+      <a href="mailto:ireneveleza@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

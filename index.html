@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Irene Vélez — Technical Training Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:       #111827;
+      --medium:     #2563EB;
+      --light:      #FFFFFF;
+      --lightest:   #F8FAFC;
+      --ink:        #1C1C1C;
+      --mid:        #5A5A5A;
+      --border:     #E5E7EB;
+      --white:      #FFFFFF;
+      --section-bg: #F8FAFC;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: var(--medium); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 0 64px;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    header .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--medium);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    header .tagline {
+      font-size: 1.15rem;
+      color: #9CA3AF;
+      max-width: 600px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 48px;
+      padding-top: 32px;
+      border-top: 1px solid #1F2937;
+      flex-wrap: wrap;
+    }
+    .stat-item .stat-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+    }
+    .stat-item .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin-top: 4px;
+      display: block;
+    }
+    .header-contact {
+      margin-top: 32px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .header-contact a {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #9CA3AF;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .header-contact a:hover { color: var(--white); text-decoration: none; }
+
+    /* NAV */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      gap: 32px;
+      height: 52px;
+      align-items: center;
+    }
+    nav a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--medium); text-decoration: none; }
+
+    /* SECTIONS */
+    section { padding: 72px 0; }
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--medium);
+      margin-bottom: 12px;
+    }
+    .section-h2 {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 40px;
+      line-height: 1.25;
+      max-width: 640px;
+    }
+
+    /* ABOUT */
+    #about { background: var(--white); border-bottom: 1px solid var(--border); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 64px;
+      align-items: start;
+    }
+    .bio p {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .skills-panel h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+    .skills-panel h3:first-child { margin-top: 0; }
+    .skills-panel p {
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    /* WORK SECTIONS */
+    .work-section { border-bottom: 1px solid var(--border); }
+    .work-section:nth-child(odd) { background: var(--white); }
+    .work-section:nth-child(even) { background: var(--section-bg); }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--medium);
+      border-radius: 4px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s;
+    }
+    .card.dark-accent { border-top-color: var(--dark); }
+    .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .card-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-result {
+      margin-top: 20px;
+      padding: 10px 14px;
+      background: var(--lightest);
+      border-left: 3px solid var(--medium);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .card.dark-accent .card-result { border-left-color: var(--dark); }
+    .card-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--medium);
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--section-bg); border-bottom: 1px solid var(--border); }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+    }
+    .stars {
+      color: var(--medium);
+      font-size: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+    .testimonial-card blockquote {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .testimonial-card .attribution {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--white); border-bottom: 1px solid var(--border); }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--mid);
+      padding-top: 3px;
+      line-height: 1.5;
+    }
+    .timeline-content h3 {
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .timeline-content p {
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: #9CA3AF;
+      padding: 48px 0;
+    }
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer .footer-name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 1rem;
+    }
+    footer .footer-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: #9CA3AF;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); text-decoration: none; }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .stats-bar { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <p class="label">Portfolio</p>
+    <h1>Irene Vélez Arosemena</h1>
+    <p class="tagline">I bridge the gap between technical precision and real comprehension. For every kind of learner.</p>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number">90%+</span>
+        <span class="stat-label">Learner satisfaction</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">11</span>
+        <span class="stat-label">Courses launched</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">2wk → 2d</span>
+        <span class="stat-label">Content production time</span>
+      </div>
+    </div>
+    <div class="header-contact">
+      <a href="mailto:ireneveleza@gmail.com">ireneveleza@gmail.com</a>
+      <a href="https://linkedin.com/in/iveleza" target="_blank">linkedin.com/in/iveleza</a>
+      <span style="color:#4B5563;">Madrid, Spain</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#learning-design">Learning Design</a>
+    <a href="#ai-production">AI Production</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="mailto:ireneveleza@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="bio">
+        <p>I design technical training that makes automation and AI actually make sense. I specialize in taking complex technical concepts and turning them into learning experiences that work — whether the learner has zero technical background or years of hands-on experience.</p>
+        <p>My background spans classroom teaching, corporate L&amp;D, eLearning production, and LMS administration. I came to technical training through a specific interest: the gap between how experts understand something and how everyone else needs it explained. Closing that gap, reliably and at scale, is the work I find most meaningful.</p>
+        <p>At Make, I co-developed the AI Agents learning paths and built AI-powered production workflows that cut storyboard development from two weeks to two days. I'm equally at home writing a curriculum framework and customizing a CSS file.</p>
+        <p>I'm based in Madrid. I work in English and Spanish. My tools include Articulate 360, Make, Claude, and Claude Code.</p>
+      </div>
+      <div class="skills-panel">
+        <h3>Instructional Design</h3>
+        <p>Curriculum design · Learning path design · Needs analysis · Blended learning · Adult learning theory · Assessment design</p>
+        <h3>Tools & Technology</h3>
+        <p>Articulate 360 (Rise & Storyline) · Synthesia · Canva · Adobe Creative Suite · HTML/CSS</p>
+        <h3>AI & Automation</h3>
+        <p>Make · Claude · Claude Code · AI-powered content workflows · AI Agents · Prompt engineering</p>
+        <h3>LMS & Data</h3>
+        <p>Cornerstone LMS (System Admin) · Canvas · Power BI · SCORM · xAPI</p>
+        <h3>Languages</h3>
+        <p>Spanish (native) · English (native/bilingual) · Italian · French</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING DESIGN -->
+<section id="learning-design" class="work-section">
+  <div class="section-inner">
+    <p class="section-label">Learning Design</p>
+    <h2 class="section-h2">Courses and learning paths that take technical complexity and make it learnable.</h2>
+    <div class="card-grid">
+
+      <div class="card">
+        <p class="card-tag">Make Academy · Instructional Design</p>
+        <h3>AI Agents Learning Paths</h3>
+        <p>Two full learning paths designed from scratch for Make's global user base — one for complete beginners, one for experienced builders ready to build production-ready AI agents.</p>
+        <div class="card-result">90%+ learner satisfaction · 11 courses across 2 paths</div>
+        <a class="card-link" href="ai-agents-learning-paths.html">Read case study →</a>
+      </div>
+
+      <div class="card">
+        <p class="card-tag">Make · In-App Experience</p>
+        <h3>In-App Training Guides</h3>
+        <p>Purpose-built step-by-step guides embedded directly inside the Make platform, letting users build their first AI agent without leaving the product.</p>
+        <div class="card-result">Practice available directly inside Make — no friction between learning and doing</div>
+        <a class="card-link" href="in-app-training-guides.html">Read case study →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI PRODUCTION -->
+<section id="ai-production" class="work-section">
+  <div class="section-inner">
+    <p class="section-label">AI Production</p>
+    <h2 class="section-h2">The systems I built to produce learning content faster and better.</h2>
+    <div class="card-grid">
+
+      <div class="card dark-accent">
+        <p class="card-tag">Make Academy · AI Workflow Design</p>
+        <h3>AI Content Production System</h3>
+        <p>Three interconnected AI-powered pipelines — for course content, video production, and full orchestration — that transformed how Make Academy produces training at scale.</p>
+        <div class="card-result">Storyboard: 2 weeks → 2 days · Video: objective to final cut in half a day</div>
+        <a class="card-link" href="ai-production-system.html">Read case study →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-label">Learner Stories</p>
+    <h2 class="section-h2">What changed for people who went through the work.</h2>
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The Academy probably saved me 6+ months of figuring things out alone. And now the automations I'm building and teaching can save my students 5 to 15 hours per week each."</blockquote>
+        <p class="attribution">Susana Toth · UX Designer turned Automation Educator</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Make has built such a structured, thorough learning system around a discipline that can look intimidating at first. That investment in learners makes a real difference."</blockquote>
+        <p class="attribution">Kitti Fonagy · Solo Founder</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The shift was from 'making things work' to building flows that are stable, scalable, and something I'm proud to put my name on."</blockquote>
+        <p class="attribution">Rahul · Automation Developer</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Someone who came in with two decades of expertise, found courses worthy of that expertise, and built something that delivers real business value."</blockquote>
+        <p class="attribution">M.B. · IT Manager, 20+ years experience</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <h2 class="section-h2">Where I've worked and what I built there.</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">May 2025 — Present</div>
+        <div class="timeline-content">
+          <h3>Technical Training Specialist — Make (make.com)</h3>
+          <p>Designing technical training programs on automation and AI for Make's global user base. Co-developed the AI Agents learning paths and built AI-powered production workflows that cut content development from two weeks to two days.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2023 — May 2025</div>
+        <div class="timeline-content">
+          <h3>Learning Partner — Welocalize</h3>
+          <p>Designed and implemented global training programs — onboarding, DEI, leadership — for a geographically diverse workforce. Administered Cornerstone LMS as System Admin and coordinated integrations between automation platforms and LMS.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2022 — Apr 2023</div>
+        <div class="timeline-content">
+          <h3>E-Learning Coordinator — Global Alumni</h3>
+          <p>Managed learning delivery across academic programs through Canvas LMS. Facilitated VILT sessions and analyzed user experience data to improve content quality.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2021 — Mar 2022</div>
+        <div class="timeline-content">
+          <h3>Language Arts Teacher — Colegio Menor</h3>
+          <p>Designed hybrid-model lesson plans integrating Ed Tech. Developed curriculum workshops that increased teacher engagement by 25%.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2018 — Apr 2021</div>
+        <div class="timeline-content">
+          <h3>History IB Teacher — Unidad Educativa Monte Tabor Nazaret</h3>
+          <p>Designed IB-aligned curriculum and led integration of digital platforms, boosting student engagement by 30%. Facilitated the school's transition to online learning.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-name">Irene Vélez Arosemena</p>
+      <p class="footer-sub">ireneveleza@gmail.com · Madrid, Spain</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/iveleza" target="_blank">LinkedIn</a>
+      <a href="mailto:ireneveleza@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
